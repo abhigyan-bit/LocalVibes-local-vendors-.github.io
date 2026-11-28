@@ -1,45 +1,234 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LocalVibe - My Cart</title>
-    <link rel="stylesheet" href="cart.css">
+    <title>LocalVibe - My Orders</title>
+
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f8f5ff;
+            color: #333;
+        }
+
+        header {
+            background-color: #6c3ba5;
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h2 {
+            margin: 0;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        nav a:hover {
+            color: #e5d2ff;
+        }
+
+
+        .page-heading {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .page-heading h1 {
+            color: #6c3ba5;
+        }
+
+  
+        main {
+            width: 85%;
+            margin: auto;
+        }
+
+                
+        .order-card {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px #ddd;
+        }
+
+        .order-card h2 {
+            color: #6c3ba5;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+
+        .product {
+            background-color: #f8f5ff;
+            padding: 15px;
+            margin-top: 10px;
+            border-radius: 8px;
+        }
+
+        .product h3 {
+            color: #6c3ba5;
+        }
+
+       
+        .status {
+            background-color: #eadfff;
+            color: #6c3ba5;
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+      
+        .total {
+            color: #6c3ba5;
+            background-color: #f0e8ff;
+            padding: 12px;
+        }
+
+     
+        .tracking li {
+            padding: 10px;
+            color: #888;
+        }
+
+        .tracking .completed {
+            color: #6c3ba5;
+            font-weight: bold;
+        }
+
+     
+        footer {
+            background-color: #4b2675;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+    
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            main {
+                width: 92%;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
 
     <header>
-        <h2>LocalVibe</h2>
+        <h2>LocalVibe.</h2>
+
         <nav>
             <a href="index.html">Home</a>
             <a href="cart.html">My Cart</a>
+            <a href="order.html">My Orders</a>
         </nav>
     </header>
 
-    <main class="cart-container">
+    <div class="page-heading">
+        <h1>My Orders</h1>
+        <p>View your orders and track your delivery.</p>
+    </div>
 
-        <h1>My Shopping Cart</h1>
-        <p>Review your selected products</p>
+    <main>
 
-        <div id="cart-items"></div>
+       
+        <section class="order-card">
+            <h2>Order Details</h2>
 
-        <div class="cart-summary">
-            <h2>Order Summary</h2>
-            <p>Subtotal: ₹<span id="subtotal">0</span></p>
-            <p>Delivery: ₹<span id="delivery">0</span></p>
-            <h3>Total: ₹<span id="total">0</span></h3>
+            <p><b>Order ID:</b> LV1001</p>
+            <p><b>Order Date:</b> 27 November 2026</p>
+            <p><b>Order Status:</b>
+                <span class="status">Order Confirmed</span>
+            </p>
+        </section>
 
-            <button onclick="checkout()">
-                Proceed to Checkout
-            </button>
+        <section class="order-card">
+            <h2>Products Ordered</h2>
 
-            <a href="index.html">Continue Shopping</a>
-        </div>
+            <div class="product">
+                <h3>Handmade Decoration</h3>
+                <p>Seller: Local Seller</p>
+                <p>Quantity: 2</p>
+                <p>Price: ₹250 each</p>
+                <p><b>Total: ₹500</b></p>
+            </div>
+
+            <div class="product">
+                <h3>Handmade Gift Item</h3>
+                <p>Seller: Local Seller</p>
+                <p>Quantity: 1</p>
+                <p>Price: ₹300</p>
+                <p><b>Total: ₹300</b></p>
+            </div>
+        </section>
+
+      
+        <section class="order-card">
+            <h2>Payment Summary</h2>
+
+            <p>Subtotal: ₹800</p>
+            <p>Delivery Charges: ₹50</p>
+            <p>Discount: ₹50</p>
+
+            <h3 class="total">Total Amount: ₹800</h3>
+            <p>Payment Method: Cash on Delivery</p>
+        </section>
+
+      
+        <section class="order-card">
+            <h2>Delivery Details</h2>
+
+            <p>Customer Name: Customer</p>
+            <p>Phone Number: 9876543210</p>
+            <p>Delivery Address: Phagwara, Punjab</p>
+            <p>Expected Delivery: 30 November 2026</p>
+        </section>
+
+   
+        <section class="order-card">
+            <h2>Track Your Order</h2>
+
+            <ol class="tracking">
+                <li class="completed">Order Placed - Completed</li>
+                <li class="completed">Order Confirmed - Completed</li>
+                <li>Order Shipped - Pending</li>
+                <li>Out for Delivery - Pending</li>
+                <li>Delivered - Pending</li>
+            </ol>
+
+            <p><b>Current Status:</b>
+                <span class="status">Order Confirmed</span>
+            </p>
+        </section>
 
     </main>
 
-    <script src="cart.js"></script>
+   
+    <footer>
+        <p>© 2026 LocalVibe. Supporting Local Sellers.</p>
+        <a href="index.html">Continue Shopping</a>
+    </footer>
 
 </body>
 </html>
-
