@@ -139,62 +139,72 @@ footer {
 
 <footer>© 2026 LocalVibe. Supporting Local Sellers ❤️</footer>
 
-<script>
-let cart = JSON.parse(localStorage.getItem("cart")) || [];
+ <script>
+    const CART_KEY = "cart";
+    let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
 
-function displayCart() {
-    let box = document.getElementById("cart-items");
-    let subtotal = 0;
-    box.innerHTML = "";
+    function displayCart() {
+        const box = document.getElementById("cart-items");
+        let subtotal = 0;
+        box.innerHTML = "";
 
-    if (cart.length === 0)
-        box.innerHTML = "<p>Your cart is empty!</p>";
+        if (cart.length === 0) {
+            box.innerHTML = "<p>Your cart is empty!</p>";
+        } else {
+            cart.forEach((item, i) => {
+                subtotal += item.price * item.quantity;
 
-    cart.forEach((item, i) => {
-        subtotal += item.price * item.quantity;
+                box.innerHTML += `
+                <div class="product">
+                    <img src="${item.image || 'https://placehold.co/90x90'}" alt="${item.name}">
+                    <div>
+                        <h3>${item.name}</h3>
+                        <p>₹${item.price}</p>
+                        <button type="button" onclick="changeQty(${i},-1)">-</button>
+                        <span>${item.quantity}</span>
+                        <button type="button" onclick="changeQty(${i},1)">+</button>
+                        <button type="button" class="remove" onclick="removeItem(${i})">Remove</button>
+                    </div>
+                </div>`;
+            });
+        }
 
-        box.innerHTML += `
-        <div class="product">
-            <img src="${item.image || 'https://placehold.co/90x90'}">
-            <div>
-                <h3>${item.name}</h3>
-                <p>₹${item.price}</p>
-                <button onclick="changeQty(${i},-1)">-</button>
-                ${item.quantity}
-                <button onclick="changeQty(${i},1)">+</button>
-                <button class="remove" onclick="removeItem(${i})">Remove</button>
-            </div>
-        </div>`;
-    });
+        const delivery = cart.length ? 50 : 0;
 
-    let delivery = cart.length ? 50 : 0;
+        document.getElementById("subtotal").innerText = subtotal;
+        document.getElementById("delivery").innerText = delivery;
+        document.getElementById("total").innerText = subtotal + delivery;
+    }
 
-    document.getElementById("subtotal").innerText = subtotal;
-    document.getElementById("delivery").innerText = delivery;
-    document.getElementById("total").innerText = subtotal + delivery;
-}
+    function saveCart() {
+        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        displayCart();
+    }
 
-function saveCart() {
-    localStorage.setItem("cart", JSON.stringify(cart));
+    function changeQty(i, n) {
+        if (!cart[i]) return;
+        cart[i].quantity += n;
+        if (cart[i].quantity <= 0) cart.splice(i, 1);
+        saveCart();
+    }
+
+    function removeItem(i) {
+        if (!cart[i]) return;
+        cart.splice(i, 1);
+        saveCart();
+    }
+
+    function checkout() {
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+        alert("Thank you for shopping!");
+        cart = [];
+        saveCart();
+    }
+
     displayCart();
-}
-
-function changeQty(i, n) {
-    cart[i].quantity += n;
-    if (cart[i].quantity <= 0) cart.splice(i, 1);
-    saveCart();
-}
-
-function removeItem(i) {
-    cart.splice(i, 1);
-    saveCart();
-}
-
-function checkout() {
-    alert(cart.length ? "Thank you for shopping!" : "Your cart is empty!");
-}
-
-displayCart();
 </script>
 
 </body>
