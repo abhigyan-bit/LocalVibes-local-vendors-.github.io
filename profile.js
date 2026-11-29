@@ -1,3 +1,21 @@
+// Read saved data safely so an old or incomplete entry cannot break sign in.
+function getSavedList(key) {
+    try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        return Array.isArray(saved) ? saved : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function getSessionUser() {
+    try {
+        return JSON.parse(sessionStorage.getItem("localVibeUser"));
+    } catch (error) {
+        return null;
+    }
+}
+
 const signupForm = document.getElementById("signup-form");
 const loginForm = document.getElementById("loginForm");
 
@@ -19,14 +37,13 @@ if (signupForm) {
             password: password
         };
 
-        let accounts = JSON.parse(localStorage.getItem("localVibeAccounts")) || [];
-
+        const accounts = getSavedList("localVibeAccounts");
         const exists = accounts.some(function(user) {
-            return user.email === account.email;
+            return user.email && user.email.trim().toLowerCase() === account.email;
         });
 
         if (exists) {
-            alert("This email is already registered.");
+            alert("This email is already registered. Please sign in.");
             return;
         }
 
@@ -44,10 +61,12 @@ if (loginForm) {
 
         const email = document.getElementById("userId").value.trim().toLowerCase();
         const password = document.getElementById("password").value;
-        const accounts = JSON.parse(localStorage.getItem("localVibeAccounts")) || [];
+        const accounts = getSavedList("localVibeAccounts");
 
         const user = accounts.find(function(account) {
-            return account.email.toLowerCase() === email && account.password === password;
+            return account.email &&
+                account.email.trim().toLowerCase() === email &&
+                account.password === password;
         });
 
         if (!user) {
@@ -55,53 +74,65 @@ if (loginForm) {
             return;
         }
 
+        // Save the signed-in customer before opening the profile page.
         sessionStorage.setItem("localVibeUser", JSON.stringify(user));
-        window.location.href = "profile.html";
+        window.location.assign("profile.html");
     });
 }
 
+// Customer profile page
 const profilePage = document.getElementById("sideName");
 
 if (profilePage) {
-    const user = JSON.parse(sessionStorage.getItem("localVibeUser"));
+    const user = getSessionUser();
 
     if (!user) {
-        window.location.href = "signin.html";
+        window.location.replace("signin.html");
     } else {
-        document.getElementById("sideName").textContent = user.name;
-        document.getElementById("sideEmail").textContent = user.email;
-        document.getElementById("avatar").textContent = user.name.charAt(0).toUpperCase();
-        document.getElementById("fullName").textContent = user.name;
-        document.getElementById("email").textContent = user.email;
-        document.getElementById("phone").textContent = user.phone || "Not provided";
-        document.getElementById("address").textContent = user.address || "Not provided";
+        const setText = function(id, value) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = value;
+            }
+        };
 
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
-        const orders = JSON.parse(localStorage.getItem("localVibeOrders")) || [];
+        setText("sideName", user.name || "Customer");
+        setText("sideEmail", user.email || "");
+        setText("avatar", (user.name || "U").charAt(0).toUpperCase());
+        setText("fullName", user.name || "Not provided");
+        setText("email", user.email || "Not provided");
+        setText("phone", user.phone || "Not provided");
+        setText("address", user.address || "Not provided");
 
-        document.getElementById("cartCount").textContent = cart.length;
-        document.getElementById("orderCount").textContent = orders.length;
+        const cart = getSavedList("cart");
+        const orders = getSavedList("localVibeOrders");
+
+        setText("cartCount", cart.length);
+        setText("orderCount", orders.length);
 
         const recentOrders = document.getElementById("recentOrders");
 
-        if (orders.length > 0) {
+        if (recentOrders && orders.length > 0) {
             recentOrders.innerHTML = "";
 
             orders.slice(-3).reverse().forEach(function(order) {
                 const orderLine = document.createElement("p");
                 orderLine.className = "muted";
-                orderLine.textContent = "Order #" + order.id + " - " + (order.status || "Placed");
+                orderLine.textContent = "Order #" + (order.id || "") + " - " + (order.status || "Placed");
                 recentOrders.appendChild(orderLine);
             });
         }
 
-        document.getElementById("logout").addEventListener("click", function() {
-            sessionStorage.removeItem("localVibeUser");
-        });
+        const logout = document.getElementById("logout");
+        if (logout) {
+            logout.addEventListener("click", function() {
+                sessionStorage.removeItem("localVibeUser");
+            });
+        }
     }
 }
- 
 
+// Vendor sign-up
 const vendorSignupForm = document.getElementById("vendorSignupForm");
 
 if (vendorSignupForm) {
@@ -117,9 +148,9 @@ if (vendorSignupForm) {
             password: document.getElementById("newVendorPassword").value
         };
 
-        const vendors = JSON.parse(localStorage.getItem("localVibeVendors")) || [];
+        const vendors = getSavedList("localVibeVendors");
         const alreadyRegistered = vendors.some(function(item) {
-            return item.email.toLowerCase() === vendor.email;
+            return item.email && item.email.trim().toLowerCase() === vendor.email;
         });
 
         if (alreadyRegistered) {
@@ -130,13 +161,12 @@ if (vendorSignupForm) {
 
         vendors.push(vendor);
         localStorage.setItem("localVibeVendors", JSON.stringify(vendors));
-
-        // Sign in the new vendor and open their own dashboard.
         sessionStorage.setItem("localVibeVendor", JSON.stringify(vendor));
         window.location.href = "vendorsdashboard.html";
     });
 }
 
+// Vendor sign-in
 const vendorLoginForm = document.getElementById("vendorLoginForm");
 
 if (vendorLoginForm) {
@@ -145,10 +175,12 @@ if (vendorLoginForm) {
 
         const email = document.getElementById("vendorEmail").value.trim().toLowerCase();
         const password = document.getElementById("vendorPassword").value;
-        const vendors = JSON.parse(localStorage.getItem("localVibeVendors")) || [];
+        const vendors = getSavedList("localVibeVendors");
 
         const vendor = vendors.find(function(item) {
-            return item.email.toLowerCase() === email && item.password === password;
+            return item.email &&
+                item.email.trim().toLowerCase() === email &&
+                item.password === password;
         });
 
         if (!vendor) {
@@ -161,25 +193,41 @@ if (vendorLoginForm) {
     });
 }
 
-// Protect the dashboard and show only the signed-in vendor's details.
+// Protect the vendor dashboard and show the signed-in vendor's details.
 const vendorDashboard = document.getElementById("vendorDashboard");
 
 if (vendorDashboard) {
-    const activeVendor = JSON.parse(sessionStorage.getItem("localVibeVendor"));
+    let activeVendor = null;
+
+    try {
+        activeVendor = JSON.parse(sessionStorage.getItem("localVibeVendor"));
+    } catch (error) {
+        activeVendor = null;
+    }
 
     if (!activeVendor) {
         window.location.replace("vendor_signin.html");
     } else {
-        document.getElementById("vendorWelcome").textContent = "Welcome, " + activeVendor.name + "!";
-        document.getElementById("vendorStoreName").textContent = activeVendor.storeName;
-        document.getElementById("vendorOwnerName").textContent = activeVendor.name;
-        document.getElementById("vendorEmailDetail").textContent = activeVendor.email;
-        document.getElementById("vendorPhoneDetail").textContent = activeVendor.phone;
-        document.getElementById("vendorLocationDetail").textContent = activeVendor.location;
+        const setText = function(id, value) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.textContent = value || "";
+            }
+        };
 
-        document.getElementById("vendorLogout").addEventListener("click", function() {
-            sessionStorage.removeItem("localVibeVendor");
-            window.location.href = "index.html";
-        });
+        setText("vendorWelcome", "Welcome, " + (activeVendor.name || "Vendor") + "!");
+        setText("vendorStoreName", activeVendor.storeName);
+        setText("vendorOwnerName", activeVendor.name);
+        setText("vendorEmailDetail", activeVendor.email);
+        setText("vendorPhoneDetail", activeVendor.phone);
+        setText("vendorLocationDetail", activeVendor.location);
+
+        const vendorLogout = document.getElementById("vendorLogout");
+        if (vendorLogout) {
+            vendorLogout.addEventListener("click", function() {
+                sessionStorage.removeItem("localVibeVendor");
+                window.location.href = "index.html";
+            });
+        }
     }
 }
