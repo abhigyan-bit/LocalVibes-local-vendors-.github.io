@@ -78,21 +78,8 @@
         function goHome() {
             window.location.href = "index.html";
         }
-
-        document.getElementById("signup-form").addEventListener("submit", function (e) {
-            e.preventDefault();
-            var pass = document.getElementById("signup-password").value;
-            var confirmPass = document.getElementById("signup-confirm").value;
-
-            if (pass !== confirmPass) {
-                alert("Passwords do not match");
-                return;
-            }
-
-            alert("Account created!");
-            window.location.href = "signin.html";
-        });
     </script>
+    <script src="profile.js"></script>
 
 </body>
 </html>
