@@ -147,7 +147,7 @@
         <p>Sign in to view orders and saved items</p>
       </div>
 
-      <form id="signinForm">
+      <form id="loginForm">
         <div class="form-group">
           <label for="userId">Email or Username</label>
           <input type="text" id="userId" placeholder="you@example.com" required>
@@ -176,14 +176,8 @@
     function goHome() {
       window.location.href = "index.html";
     }
-
-    document.getElementById("signinForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      var user = document.getElementById("userId").value;
-      alert("Signed in as " + user);
-      window.location.href = "index.html";
-    });
   </script>
+  <script src="profile.js"></script>
 
 </body>
 </html>
