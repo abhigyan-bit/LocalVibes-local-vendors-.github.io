@@ -15,7 +15,7 @@ if (signupForm) {
 
         const account = {
             name: document.getElementById("signup-name").value.trim(),
-            email: document.getElementById("signup-email").value.trim(),
+            email: document.getElementById("signup-email").value.trim().toLowerCase(),
             password: password
         };
 
@@ -42,12 +42,12 @@ if (loginForm) {
     loginForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
-        const email = document.getElementById("userId").value.trim();
+        const email = document.getElementById("userId").value.trim().toLowerCase();
         const password = document.getElementById("password").value;
         const accounts = JSON.parse(localStorage.getItem("localVibeAccounts")) || [];
 
         const user = accounts.find(function(account) {
-            return account.email === email && account.password === password;
+            return account.email.toLowerCase() === email && account.password === password;
         });
 
         if (!user) {
