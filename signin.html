@@ -39,11 +39,11 @@
 
   .close-btn {
     position: absolute;
-    top: 16px;
+    top: 14px;
     right: 16px;
     background: none;
     border: none;
-    font-size: 20px;
+    font-size: 22px;
     color: #71717a;
     cursor: pointer;
   }
@@ -84,11 +84,6 @@
     border-radius: 8px;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s;
-  }
-
-  .form-group input:focus {
-    border-color: #2563eb;
   }
 
   .form-options {
@@ -123,11 +118,6 @@
     font-size: 15px;
     font-weight: 600;
     cursor: pointer;
-    transition: background-color 0.2s;
-  }
-
-  .submit-btn:hover {
-    background-color: #27272a;
   }
 
   .modal-footer {
@@ -150,14 +140,14 @@
 
   <div class="modal-overlay" id="loginModal">
     <div class="login-box">
-      <button class="close-btn" onclick="document.getElementById('loginModal').style.display='none'">&times;</button>
-      
+      <button type="button" class="close-btn" onclick="goHome()">&times;</button>
+
       <div class="login-header">
         <h2>Welcome back</h2>
         <p>Sign in to view orders and saved items</p>
       </div>
 
-      <form>
+      <form id="signinForm">
         <div class="form-group">
           <label for="userId">Email or Username</label>
           <input type="text" id="userId" placeholder="you@example.com" required>
@@ -181,6 +171,19 @@
       </div>
     </div>
   </div>
+
+  <script>
+    function goHome() {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("signinForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var user = document.getElementById("userId").value;
+      alert("Signed in as " + user);
+      window.location.href = "index.html";
+    });
+  </script>
 
 </body>
 </html>
