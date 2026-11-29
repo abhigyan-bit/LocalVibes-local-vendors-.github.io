@@ -5,15 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Create Account</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background-color: #f4f4f5;
+        }
+
+        .auth-modal-box {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            background: #ffffff;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 22px;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-    
-        <div class="auth-modal-box">
-            <button class="close-btn" onclick="closeModal('signup-modal')">×</button>
-            <h2>Create an Account</h2>
-            <p class="modal-subtitle">Join LocalVibe to explore and shop local.</p>
 
-            <form id="signup-form">
+    <div class="auth-modal-box">
+        <button type="button" class="close-btn" onclick="goHome()">×</button>
+        <h2>Create an Account</h2>
+        <p class="modal-subtitle">Join LocalVibe to explore and shop local.</p>
+
+        <form id="signup-form">
             <div class="input-group">
                 <label for="signup-name">Full Name</label>
                 <input type="text" id="signup-name" placeholder="Enter your name" required>
@@ -35,14 +66,33 @@
             </div>
 
             <button type="submit" class="auth-submit-btn">Sign Up</button>
-            </form>
+        </form>
 
-            <p class="modal-footer-text">
-            Already have an account? 
-            <a href="signin.html" onclick="switchModal('signup-modal', 'signin-modal')">Sign In</a>
-            </p>
-        </div>
+        <p class="modal-footer-text">
+            Already have an account?
+            <a href="signin.html">Sign In</a>
+        </p>
+    </div>
 
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        document.getElementById("signup-form").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var pass = document.getElementById("signup-password").value;
+            var confirmPass = document.getElementById("signup-confirm").value;
+
+            if (pass !== confirmPass) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            alert("Account created!");
+            window.location.href = "signin.html";
+        });
+    </script>
 
 </body>
 </html>
