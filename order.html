@@ -4,147 +4,245 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LocalVibe | Your Orders</title>
-</head>
-
     <style>
-
         body {
             margin: 0;
             font-family: Arial, sans-serif;
             background-color: #f8f5ff;
-            color: #333;
+            color: #2c2238;
+            line-height: 1.5;
         }
 
         header {
-            background-color: #6c3ba5;
-            color: white;
-            padding: 20px;
+            background-color: #7546a8;
+            color: #ffffff;
+            padding: 18px 24px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 16px;
         }
 
-        header h2 {
-            margin: 0;
+        .brand {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
         }
 
         nav a {
-            color: white;
+            color: #ffffff;
             text-decoration: none;
-            margin-left: 20px;
+            font-weight: 500;
         }
 
         nav a:hover {
             color: #e5d2ff;
         }
 
-
         .page-heading {
             text-align: center;
-            padding: 30px;
+            padding: 28px 16px 12px;
         }
 
         .page-heading h1 {
-            color: #6c3ba5;
+            margin: 0 0 6px;
+            color: #7546a8;
         }
 
-  
+        .page-heading p {
+            margin: 0;
+            color: #554866;
+        }
+
         main {
             width: 85%;
-            margin: auto;
+            max-width: 960px;
+            margin: 20px auto 32px;
         }
 
-                
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
         .order-card {
-            background-color: white;
+            background-color: #ffffff;
             padding: 20px;
             margin-bottom: 20px;
             border-radius: 10px;
-            box-shadow: 0 2px 8px #ddd;
+            box-shadow: 0 2px 8px rgba(117, 70, 168, 0.1);
+            animation: fadeUp 0.4s ease;
+            transition: transform 0.2s;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
         }
 
         .order-card h2 {
-            color: #6c3ba5;
-            border-bottom: 2px solid #eee;
+            margin-top: 0;
+            color: #7546a8;
+            border-bottom: 2px solid #eee6fa;
             padding-bottom: 10px;
         }
-
 
         .product {
             background-color: #f8f5ff;
             padding: 15px;
-            margin-top: 10px;
+            margin-top: 12px;
             border-radius: 8px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .product img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            border-radius: 8px;
+            background-color: #e5d2ff;
         }
 
         .product h3 {
-            color: #6c3ba5;
+            margin: 0 0 6px;
+            color: #7546a8;
         }
 
-       
+        .product p {
+            margin: 4px 0;
+        }
+
         .status {
+            display: inline-block;
             background-color: #eadfff;
-            color: #6c3ba5;
-            padding: 5px 10px;
+            color: #7546a8;
+            padding: 4px 12px;
             border-radius: 15px;
-        }
-
-      
-        .total {
-            color: #6c3ba5;
-            background-color: #f0e8ff;
-            padding: 12px;
-        }
-
-     
-        .tracking li {
-            padding: 10px;
-            color: #888;
-        }
-
-        .tracking .completed {
-            color: #6c3ba5;
+            font-size: 14px;
             font-weight: bold;
         }
 
-     
+        .total {
+            color: #7546a8;
+            background-color: #f0e8ff;
+            padding: 12px;
+            border-radius: 6px;
+        }
+
+        .tracking {
+            padding-left: 20px;
+            margin: 12px 0 16px;
+        }
+
+        .tracking li {
+            padding: 8px 0;
+            color: #777777;
+        }
+
+        .tracking .completed {
+            color: #7546a8;
+            font-weight: bold;
+        }
+
+        .btn {
+            background-color: #7546a8;
+            color: #ffffff;
+            border: none;
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+
+        .btn:hover {
+            background-color: #5b3386;
+        }
+
+        .btn:disabled {
+            background-color: #c5b8d6;
+            cursor: not-allowed;
+        }
+
         footer {
             background-color: #4b2675;
-            color: white;
+            color: #ffffff;
             text-align: center;
             padding: 20px;
             margin-top: 30px;
         }
 
+        footer p {
+            margin: 0 0 8px;
+        }
+
         footer a {
-            color: white;
+            color: #e5d2ff;
             text-decoration: none;
         }
 
-    
+        footer a:hover {
+            text-decoration: underline;
+        }
+
         @media (max-width: 600px) {
             header {
                 flex-direction: column;
-                gap: 15px;
+                gap: 12px;
+                text-align: center;
+            }
+
+            nav {
+                justify-content: center;
+                gap: 14px;
             }
 
             main {
                 width: 92%;
             }
+
+            .product {
+                flex-direction: column;
+                align-items: flex-start;
+            }
         }
 
+        @media print {
+            header, footer, .btn {
+                display: none;
+            }
+
+            body {
+                background-color: #ffffff;
+            }
+        }
     </style>
 </head>
-
 <body>
 
     <header>
-        <h2>LocalVibe.</h2>
+        <a class="brand" href="index.html">LocalVibe.</a>
 
-        <nav>
+        <nav aria-label="Primary navigation">
             <a href="index.html">Home</a>
             <a href="cart.html">My Cart</a>
-            <a href="order.html">My Orders</a>
+            <a href="orders.html">My Orders</a>
         </nav>
     </header>
 
@@ -155,83 +253,115 @@
 
     <main>
 
-       
         <section class="order-card">
             <h2>Order Details</h2>
-
-            <p><b>Order ID:</b> LV1001</p>
-            <p><b>Order Date:</b> 27 November 2026</p>
-            <p><b>Order Status:</b>
-                <span class="status">Order Confirmed</span>
-            </p>
+            <p><strong>Order ID:</strong> LV1001</p>
+            <p><strong>Order Date:</strong> 27 November 2026</p>
+            <p><strong>Order Status:</strong> <span class="status" id="topStatus">Order Confirmed</span></p>
+            <button type="button" class="btn" onclick="printReceipt()">Print Receipt</button>
+            <button type="button" class="btn" id="cancelBtn" onclick="cancelOrder()">Cancel Order</button>
         </section>
 
         <section class="order-card">
             <h2>Products Ordered</h2>
 
-            <div class="product">
-                <h3>Handmade Decoration</h3>
-                <p>Seller: Local Seller</p>
-                <p>Quantity: 2</p>
-                <p>Price: ₹250 each</p>
-                <p><b>Total: ₹500</b></p>
-            </div>
+            <article class="product">
+                <img src="images/image10.jpeg" alt="Handmade Bracelete">
+                <div>
+                    <h3>Handmade Bracelete</h3>
+                    <p><strong>Seller:</strong> Local Craft Corner</p>
+                    <p><strong>Quantity:</strong> 2</p>
+                    <p><strong>Price:</strong> ₹110 each</p>
+                    <p><strong>Total:</strong> ₹110</p>
+                </div>
+            </article>
 
-            <div class="product">
-                <h3>Handmade Gift Item</h3>
-                <p>Seller: Local Seller</p>
-                <p>Quantity: 1</p>
-                <p>Price: ₹300</p>
-                <p><b>Total: ₹300</b></p>
-            </div>
+            <article class="product">
+                <img src="images/image5.jpeg" alt="Heels">
+                <div>
+                    <h3>Heels</h3>
+                    <p><strong>Seller:</strong> Artisans Hub</p>
+                    <p><strong>Quantity:</strong> 1</p>
+                    <p><strong>Price:</strong> ₹999</p>
+                    <p><strong>Total:</strong> ₹999</p>
+                </div>
+            </article>
         </section>
 
-      
         <section class="order-card">
             <h2>Payment Summary</h2>
-
-            <p>Subtotal: ₹800</p>
-            <p>Delivery Charges: ₹50</p>
+            <p>Subtotal: ₹1109</p>
+            <p>Delivery Charges: ₹60</p>
             <p>Discount: ₹50</p>
-
-            <h3 class="total">Total Amount: ₹800</h3>
-            <p>Payment Method: Cash on Delivery</p>
+            <h3 class="total">Total Amount: ₹1119</h3>
+            <p><strong>Payment Method:</strong> Cash on Delivery</p>
         </section>
 
-      
         <section class="order-card">
             <h2>Delivery Details</h2>
-
-            <p>Customer Name: Customer</p>
-            <p>Phone Number: 9876543210</p>
-            <p>Delivery Address: Phagwara, Punjab</p>
-            <p>Expected Delivery: 30 November 2026</p>
+            <p><strong>Customer Name:</strong>Ananya</p>
+            <p><strong>Phone Number:</strong> 9876543210</p>
+            <p><strong>Delivery Address:</strong> Phagwara, Punjab</p>
+            <p><strong>Expected Delivery:</strong> 12 December 2026</p>
         </section>
 
-   
         <section class="order-card">
             <h2>Track Your Order</h2>
-
             <ol class="tracking">
                 <li class="completed">Order Placed - Completed</li>
                 <li class="completed">Order Confirmed - Completed</li>
-                <li>Order Shipped - Pending</li>
-                <li>Out for Delivery - Pending</li>
-                <li>Delivered - Pending</li>
+                <li id="step3">Order Shipped - Pending</li>
+                <li id="step4">Out for Delivery - Pending</li>
+                <li id="step5">Delivered - Pending</li>
             </ol>
-
-            <p><b>Current Status:</b>
-                <span class="status">Order Confirmed</span>
-            </p>
+            <p><strong>Current Status:</strong> <span class="status" id="bottomStatus">Order Confirmed</span></p>
+            <button type="button" class="btn" onclick="nextStatus()">Update Status</button>
         </section>
 
     </main>
 
-   
     <footer>
         <p>© 2026 LocalVibe. Supporting Local Sellers.</p>
         <a href="index.html">Continue Shopping</a>
     </footer>
+
+    <script>
+        function printReceipt() {
+            window.print();
+        }
+
+        function cancelOrder() {
+            var sure = confirm("Do you want to cancel this order?");
+            if (sure) {
+                document.getElementById("topStatus").innerText = "Cancelled";
+                document.getElementById("bottomStatus").innerText = "Cancelled";
+                document.getElementById("cancelBtn").disabled = true;
+                alert("Order cancelled.");
+            }
+        }
+
+        function nextStatus() {
+            var top = document.getElementById("topStatus");
+            var bottom = document.getElementById("bottomStatus");
+
+            if (top.innerText === "Order Confirmed") {
+                top.innerText = "Order Shipped";
+                bottom.innerText = "Order Shipped";
+                document.getElementById("step3").className = "completed";
+                document.getElementById("step3").innerText = "Order Shipped - Completed";
+            } else if (top.innerText === "Order Shipped") {
+                top.innerText = "Out for Delivery";
+                bottom.innerText = "Out for Delivery";
+                document.getElementById("step4").className = "completed";
+                document.getElementById("step4").innerText = "Out for Delivery - Completed";
+            } else if (top.innerText === "Out for Delivery") {
+                top.innerText = "Delivered";
+                bottom.innerText = "Delivered";
+                document.getElementById("step5").className = "completed";
+                document.getElementById("step5").innerText = "Delivered - Completed";
+            }
+        }
+    </script>
 
 </body>
 </html>
