@@ -1,52 +1,87 @@
-const CART_KEY = "cart";
+var CART_KEY = "cart";
 
 function getCart() {
-  return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    var saved = localStorage.getItem(CART_KEY);
+    if (saved) {
+        return JSON.parse(saved);
+    }
+    return [];
 }
 
 function saveCart(cart) {
-  localStorage.setItem(CART_KEY, JSON.stringify(cart));
-  updateHeaderCartCount(cart);
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateHeaderCartCount(cart);
 }
 
 function parsePrice(priceText) {
-  const numeric = priceText.replace(/[^0-9.]/g, "");
-  return Number(numeric) || 0;
+    var cleanText = priceText.replace("INR", "").replace("₹", "").trim();
+    var num = parseFloat(cleanText);
+    if (isNaN(num)) {
+        return 0;
+    }
+    return num;
 }
 
-function updateHeaderCartCount(cart = getCart()) {
-  const countEl = document.getElementById("cart-count");
-  if (!countEl) return;
-  const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
-  countEl.textContent = totalItems;
-}
-
-document.querySelectorAll(".product_card button").forEach((button, index) => {
-  button.addEventListener("click", () => {
-    const card = button.closest(".product_card");
-    const name = card.querySelector("h3")?.textContent.trim() || "Product";
-    const priceText = card.querySelector(".price")?.textContent.trim() || "INR 0";
-    const price = parsePrice(priceText);
-    const image = card.querySelector("img")?.getAttribute("src") || "";
-
-    const id = `card-${index}-${name.toLowerCase().replace(/\s+/g, "-")}`;
-
-    const cart = getCart();
-    const existingItem = cart.find((item) => item.id === id);
-
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      cart.push({ id, name, price, image, quantity: 1 });
+function updateHeaderCartCount(cart) {
+    if (!cart) {
+        cart = getCart();
+    }
+    var countEl = document.getElementById("cart-count");
+    if (!countEl) {
+        return;
     }
 
-    saveCart(cart);
-    button.textContent = "Added!";
-    setTimeout(() => {
-      button.textContent = "Add to Cart";
-    }, 800);
-  });
-});
+    var totalItems = 0;
+    for (var i = 0; i < cart.length; i++) {
+        totalItems = totalItems + cart[i].quantity;
+    }
+    countEl.innerText = totalItems;
+}
+
+var addButtons = document.querySelectorAll(".product_card button");
+
+for (var i = 0; i < addButtons.length; i++) {
+    (function (button, index) {
+        button.addEventListener("click", function () {
+            var card = button.parentElement;
+            var nameEl = card.querySelector("h3");
+            var priceEl = card.querySelector(".price");
+            var imgEl = card.querySelector("img");
+
+            var name = nameEl ? nameEl.innerText.trim() : "Product";
+            var priceText = priceEl ? priceEl.innerText.trim() : "INR 0";
+            var price = parsePrice(priceText);
+            var image = imgEl ? imgEl.getAttribute("src") : "";
+            var id = "product-" + index + "-" + name.toLowerCase();
+
+            var cart = getCart();
+            var found = false;
+
+            for (var k = 0; k < cart.length; k++) {
+                if (cart[k].id === id) {
+                    cart[k].quantity = cart[k].quantity + 1;
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    image: image,
+                    quantity: 1
+                });
+            }
+
+            saveCart(cart);
+            button.innerText = "Added!";
+            setTimeout(function () {
+                button.innerText = "Add to Cart";
+            }, 800);
+        });
+    })(addButtons[i], i);
+}
 
 updateHeaderCartCount();
-window.addEventListener("storage", () => updateHeaderCartCount());
