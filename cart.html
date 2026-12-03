@@ -4,208 +4,269 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LocalVibe - My Cart</title>
-</head>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf7ff;
+            color: #333;
+        }
 
-body {
-    font-family: Arial;
-    background: #faf7ff;
-    color: #333;
-}
+        header {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
 
-header {
-    background: white;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-}
+        .logo, h1, h2 {
+            color: #7546a8;
+        }
 
-.logo, h1, h2 {
-    color: #7546a8;
-}
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #7546a8;
+            transition: color 0.2s ease;
+        }
 
-nav a {
-    margin-left: 20px;
-    text-decoration: none;
-    color: #7546a8;
-}
+        nav a:hover {
+            color: #4b2675;
+        }
 
-h1 {
-    text-align: center;
-    margin: 40px;
-}
+        h1 {
+            text-align: center;
+            margin: 40px;
+        }
 
-.container {
-    width: 85%;
-    margin: auto;
-    display: grid;
-    grid-template-columns: 2fr 1fr;
-    gap: 25px;
-}
+        .container {
+            width: 85%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
 
-.products, .summary {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-}
+        .products, .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(117, 70, 168, 0.08);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
 
-.product {
-    display: flex;
-    gap: 15px;
-    padding: 20px 0;
-    border-bottom: 1px solid #ddd;
-}
+        .products:hover, .summary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(117, 70, 168, 0.14);
+        }
 
-.product img {
-    width: 90px;
-    height: 90px;
-    object-fit: cover;
-    border-radius: 10px;
-}
+        .product {
+            display: flex;
+            gap: 15px;
+            padding: 20px 0;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.2s ease;
+        }
 
-button {
-    background: #7546a8;
-    color: white;
-    border: none;
-    padding: 8px 13px;
-    margin: 8px 3px;
-    border-radius: 5px;
-    cursor: pointer;
-}
+        .product:hover {
+            background-color: #faf7ff;
+        }
 
-.remove {
-    background: #e05252;
-}
+        .product img {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 10px;
+            transition: transform 0.25s ease;
+        }
 
-.summary p, .summary h3 {
-    margin: 20px 0;
-}
+        .product:hover img {
+            transform: scale(1.03);
+        }
 
-.summary button {
-    width: 100%;
-    padding: 13px;
-}
+        button {
+            background: #7546a8;
+            color: white;
+            border: none;
+            padding: 8px 13px;
+            margin: 8px 3px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+        }
 
-footer {
-    text-align: center;
-    padding: 30px;
-    margin-top: 50px;
-}
+        button:hover {
+            background: #5b3386;
+            transform: translateY(-1px);
+        }
 
-@media(max-width:700px) {
-    .container {
-        grid-template-columns: 1fr;
-    }
-}
-</style>
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .remove {
+            background: #e05252;
+        }
+
+        .remove:hover {
+            background: #c43d3d;
+        }
+
+        .summary p, .summary h3 {
+            margin: 20px 0;
+        }
+
+        .summary button {
+            width: 100%;
+            padding: 13px;
+        }
+
+        .summary a {
+            display: inline-block;
+            margin-top: 12px;
+            color: #7546a8;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .summary a:hover {
+            color: #4b2675;
+            text-decoration: underline;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media(max-width:700px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<header>
-    <img src="icon.svg" alt="LocalVibes logo" loading="lazy" height="50px" width="50px">
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="cart.html">My Cart 🛒</a>
-    </nav>
-</header>
+    <header>
+        <img src="logo.jpeg" alt="logo" loading="lazy" height="50px" width="300px">
 
-<h1>My Shopping Cart</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="cart.html">My Cart 🛒</a>
+        </nav>
+    </header>
 
-<div class="container">
+    <h1>My Shopping Cart</h1>
 
-    <div class="products">
-        <h2>Shopping Items</h2>
-        <div id="cart-items"></div>
+    <div class="container">
+
+        <div class="products">
+            <h2>Shopping Items</h2>
+            <div id="cart-items"></div>
+        </div>
+
+        <div class="summary">
+            <h2>Order Summary</h2>
+            <p>Subtotal: ₹<span id="subtotal">0</span></p>
+            <p>Delivery: ₹<span id="delivery">0</span></p>
+            <h3>Total: ₹<span id="total">0</span></h3>
+
+            <button type="button" onclick="checkout()">Proceed to Checkout</button>
+            <a href="index.html">Continue Shopping</a>
+        </div>
+
     </div>
 
-    <div class="summary">
-        <h2>Order Summary</h2>
-        <p>Subtotal: ₹<span id="subtotal">0</span></p>
-        <p>Delivery: ₹<span id="delivery">0</span></p>
-        <h3>Total: ₹<span id="total">0</span></h3>
+    <footer>© 2026 LocalVibe. Supporting Local Sellers ❤️</footer>
 
-        <button onclick="checkout()">Proceed to Checkout</button>
-        <a href="index.html">Continue Shopping</a>
-    </div>
+    <script>
+        var CART_KEY = "cart";
+        var savedCart = localStorage.getItem(CART_KEY);
+        var cart = savedCart ? JSON.parse(savedCart) : [];
 
-</div>
+        function displayCart() {
+            var box = document.getElementById("cart-items");
+            var subtotal = 0;
+            var html = "";
 
-<footer>© 2026 LocalVibe. Supporting Local Sellers ❤️</footer>
+            if (cart.length === 0) {
+                html = "<p>Your cart is empty!</p>";
+            } else {
+                for (var i = 0; i < cart.length; i++) {
+                    var item = cart[i];
+                    subtotal = subtotal + (item.price * item.quantity);
 
- <script>
-    const CART_KEY = "cart";
-    let cart = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+                    html += '<div class="product">';
+                    html += '<img src="' + (item.image || "https://placehold.co/90x90") + '" alt="' + item.name + '">';
+                    html += '<div>';
+                    html += '<h3>' + item.name + '</h3>';
+                    html += '<p>₹' + item.price + '</p>';
+                    html += '<button type="button" onclick="changeQty(' + i + ', -1)">-</button>';
+                    html += '<span>' + item.quantity + '</span>';
+                    html += '<button type="button" onclick="changeQty(' + i + ', 1)">+</button>';
+                    html += '<button type="button" class="remove" onclick="removeItem(' + i + ')">Remove</button>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+            }
 
-    function displayCart() {
-        const box = document.getElementById("cart-items");
-        let subtotal = 0;
-        box.innerHTML = "";
+            box.innerHTML = html;
 
-        if (cart.length === 0) {
-            box.innerHTML = "<p>Your cart is empty!</p>";
-        } else {
-            cart.forEach((item, i) => {
-                subtotal += item.price * item.quantity;
+            var delivery = 0;
+            if (cart.length > 0) {
+                delivery = 50;
+            }
 
-                box.innerHTML += `
-                <div class="product">
-                    <img src="${item.image || 'https://placehold.co/90x90'}" alt="${item.name}">
-                    <div>
-                        <h3>${item.name}</h3>
-                        <p>₹${item.price}</p>
-                        <button type="button" onclick="changeQty(${i},-1)">-</button>
-                        <span>${item.quantity}</span>
-                        <button type="button" onclick="changeQty(${i},1)">+</button>
-                        <button type="button" class="remove" onclick="removeItem(${i})">Remove</button>
-                    </div>
-                </div>`;
-            });
+            document.getElementById("subtotal").innerText = subtotal;
+            document.getElementById("delivery").innerText = delivery;
+            document.getElementById("total").innerText = subtotal + delivery;
         }
 
-        const delivery = cart.length ? 50 : 0;
+        function saveCart() {
+            localStorage.setItem(CART_KEY, JSON.stringify(cart));
+            displayCart();
+        }
 
-        document.getElementById("subtotal").innerText = subtotal;
-        document.getElementById("delivery").innerText = delivery;
-        document.getElementById("total").innerText = subtotal + delivery;
-    }
+        function changeQty(i, n) {
+            if (!cart[i]) {
+                return;
+            }
+            cart[i].quantity = cart[i].quantity + n;
+            if (cart[i].quantity <= 0) {
+                cart.splice(i, 1);
+            }
+            saveCart();
+        }
 
-    function saveCart() {
-        localStorage.setItem(CART_KEY, JSON.stringify(cart));
+        function removeItem(i) {
+            if (!cart[i]) {
+                return;
+            }
+            cart.splice(i, 1);
+            saveCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+            alert("Thank you for shopping!");
+            cart = [];
+            saveCart();
+        }
+
         displayCart();
-    }
-
-    function changeQty(i, n) {
-        if (!cart[i]) return;
-        cart[i].quantity += n;
-        if (cart[i].quantity <= 0) cart.splice(i, 1);
-        saveCart();
-    }
-
-    function removeItem(i) {
-        if (!cart[i]) return;
-        cart.splice(i, 1);
-        saveCart();
-    }
-
-    function checkout() {
-        if (cart.length === 0) {
-            alert("Your cart is empty!");
-            return;
-        }
-        alert("Thank you for shopping!");
-        cart = [];
-        saveCart();
-    }
-
-    displayCart();
-</script>
+    </script>
 
 </body>
 </html>
