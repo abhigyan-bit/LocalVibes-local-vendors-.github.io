@@ -1,4 +1,3 @@
-
 body {
     margin: 0;
     font-family: Arial, sans-serif;
@@ -14,15 +13,22 @@ body {
 }
 
 .top-nav h2 {
-    color: purple;
+    color: #7546a8;
+    margin: 0;
 }
 
 .top-nav a {
     text-decoration: none;
     color: white;
-    background-color: rgb(77, 2, 189);
+    background-color: #7546a8;
     padding: 10px 15px;
     border-radius: 20px;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.top-nav a:hover {
+    background-color: #5b3386;
+    transform: translateY(-1px);
 }
 
 .dashboard {
@@ -33,13 +39,14 @@ body {
 
 .sidebar {
     width: 220px;
-    background-color: rgb(77, 2, 189);
+    background-color: #7546a8;
     padding: 20px;
     border-radius: 10px;
 }
 
 .sidebar h2 {
     color: white;
+    margin-top: 0;
 }
 
 .sidebar a {
@@ -48,10 +55,13 @@ body {
     text-decoration: none;
     padding: 12px;
     margin: 8px 0;
+    border-radius: 6px;
+    transition: background-color 0.2s ease, padding-left 0.2s ease;
 }
 
 .sidebar a:hover {
     background-color: #9b65dc;
+    padding-left: 16px;
 }
 
 .content {
@@ -76,10 +86,18 @@ body {
     flex: 1;
     text-align: center;
     border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(117, 70, 168, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(117, 70, 168, 0.15);
 }
 
 .box h2 {
-    color: purple;
+    color: #7546a8;
+    margin: 0 0 6px;
 }
 
 .section {
@@ -87,6 +105,7 @@ body {
     padding: 20px;
     margin-top: 20px;
     border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(117, 70, 168, 0.08);
 }
 
 table {
@@ -101,12 +120,21 @@ th, td {
 }
 
 th {
-    color: purple;
+    color: #7546a8;
+}
+
+tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+    background-color: #faf6ff;
 }
 
 form label {
     display: block;
     margin-top: 15px;
+    font-weight: bold;
 }
 
 form input {
@@ -114,16 +142,35 @@ form input {
     width: 90%;
     padding: 10px;
     margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    transition: border-color 0.2s ease;
+}
+
+form input:focus {
+    outline: none;
+    border-color: #7546a8;
 }
 
 form button {
     margin-top: 20px;
     padding: 10px 20px;
-    background-color: rgb(77, 2, 189);
+    background-color: #7546a8;
     color: white;
     border: none;
     border-radius: 20px;
     cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+form button:hover {
+    background-color: #5b3386;
+    transform: translateY(-1px);
+}
+
+form button:active {
+    transform: scale(0.97);
 }
 
 @media (max-width: 700px) {
